@@ -1,0 +1,8 @@
+.token
+__pycache__/
+*.pyc
+.DS_Store
+.data.json
+.data.tmp
+.env*
+*.log

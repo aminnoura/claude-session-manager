@@ -1,0 +1,14 @@
+[Unit]
+Description=Agent sessions browser (Claude Code & Antigravity)
+After=network-online.target
+
+[Service]
+# Assumes the repo is cloned to ~/claude-session-manager. Change the path if not.
+ExecStart=/usr/bin/python3 %h/claude-session-manager/server.py
+Restart=on-failure
+Environment=HOST=127.0.0.1
+Environment=PORT=8787
+Environment=PATH=%h/.gemini/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=default.target
